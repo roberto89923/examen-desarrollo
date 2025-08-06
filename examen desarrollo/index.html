@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRUD Usuarios</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+
+
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDN9VGHnkoKV5G22YM2_v6y4gIIZPVNAF0",
+    authDomain: "alumnos-ccb61.firebaseapp.com",
+    projectId: "alumnos-ccb61",
+    storageBucket: "alumnos-ccb61.firebasestorage.app",
+    messagingSenderId: "954375619755",
+    appId: "1:954375619755:web:5986301381a74e92d223ee",
+    measurementId: "G-Z8G94KLHYJ"
+  };
+
+    // Inicializar Firebase y Firestore
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+</head>
+
+<body>
+ 
+  <div class="crud-container">
+  <h1>Registro de Usuarios</h1>
+  <hr>
+  <form id="crud-from">
+
+   <div class="crud-from">
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" placeholder="Nombre" required />
+    <label for="correo">Correo:</label>
+    <input type="email" id="correo" placeholder="Correo" required />
+    <label for="edad">Edad:</label>
+    <input type="number" id="edad" placeholder="Edad" required />
+    </div>
+ <div class="crud-from">
+     <label for="curso">Curso:</label>
+    <input type="text" id="Curso" placeholder="Curso" required />
+    <label for="seccion">Seccion:</label>
+    <input type="text" id="seccion" placeholder="Seccion" required />
+     <label for="promedio">Promedio:</label>
+    <input type="number" id="promedio" placeholder="Promedio" required />
+</div>
+
+    <button type="submit" style="background-color: green;"> <i class="fas fa-save"></i> Guardar</button>
+    <button id="cancelar" type="button" style="background-color: red;" ><i class="fas fa-times"></i> Cancelar</button>
+  </form>
+
+  <table >
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Edad</th>
+        <th>Curso</th>
+        <th>Seccion</th>
+        <th>Promedio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-usuarios"></tbody>
+  </table>
+</div>
+
+
+  <script src="./assets/script.js"></script>
+</body>
+</html>
